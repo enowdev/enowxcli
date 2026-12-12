@@ -399,7 +399,7 @@ async fn stop_leftover() {
             .and_then(|text| text.trim().parse::<u32>().ok())
         {
             let _ = tokio::process::Command::new("kill")
-                .args(["-TERM", &format!("-{group}")])
+                .args(["-TERM", "--", &format!("-{group}")])
                 .stderr(std::process::Stdio::null())
                 .status()
                 .await;
@@ -497,7 +497,7 @@ async fn close(mut browser: Browser) {
     // The whole group: the watching shell, Chrome and its helpers.
     if let Some(group) = browser.child.id() {
         let _ = tokio::process::Command::new("kill")
-            .args(["-TERM", &format!("-{group}")])
+            .args(["-TERM", "--", &format!("-{group}")])
             .status()
             .await;
     }

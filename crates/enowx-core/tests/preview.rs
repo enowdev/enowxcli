@@ -5,6 +5,18 @@ use std::path::PathBuf;
 
 use enowx_core::preview::{self, Target, WidthReport};
 
+#[test]
+fn browser_group_kill_ends_options_before_negative_pgid() {
+    let source = include_str!("../src/preview.rs");
+    assert_eq!(
+        source
+            .matches(".args([\"-TERM\", \"--\", &format!(\"-{group}\")])")
+            .count(),
+        2,
+        "both browser cleanup paths must protect negative PGIDs from option parsing"
+    );
+}
+
 const SLOPPY: &str = r##"<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sloppy</title>
